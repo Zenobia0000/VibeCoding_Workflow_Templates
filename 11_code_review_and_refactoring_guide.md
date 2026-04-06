@@ -1,141 +1,86 @@
-# 📝 Code Review and Refactoring Guide
+# 程式碼審查與重構指南
 
-## 🎯 Purpose
-
-This template provides comprehensive guidelines for code review processes and systematic refactoring approaches, ensuring code quality and maintainability throughout the development lifecycle.
-
-## 🔍 Code Review Process
-
-### Pre-Review Checklist
-- [ ] Code compiles without errors
-- [ ] All tests pass
-- [ ] Code follows established style guidelines
-- [ ] Documentation is updated
-- [ ] Self-review completed
-
-### Review Focus Areas
-
-#### 1. **Code Quality**
-- **Readability**: Is the code easy to understand?
-- **Maintainability**: Can it be easily modified?
-- **Consistency**: Does it follow project conventions?
-- **Complexity**: Are complex parts well-documented?
-
-#### 2. **Architecture & Design**
-- **SOLID Principles**: Are they followed?
-- **Design Patterns**: Are appropriate patterns used?
-- **Separation of Concerns**: Are responsibilities well-divided?
-- **API Design**: Are interfaces clean and intuitive?
-
-#### 3. **Performance & Security**
-- **Performance**: Are there obvious bottlenecks?
-- **Security**: Are security best practices followed?
-- **Resource Usage**: Is memory/CPU usage reasonable?
-- **Error Handling**: Are edge cases covered?
-
-## 🔄 Refactoring Guidelines
-
-### When to Refactor
-- Code smells are detected
-- Performance issues arise
-- Adding new features becomes difficult
-- Technical debt accumulates
-
-### Refactoring Strategies
-
-#### 1. **Extract Method**
-```javascript
-// Before
-function processOrder(order) {
-    // validate order
-    if (!order.items || order.items.length === 0) {
-        throw new Error('No items');
-    }
-    // calculate total
-    let total = 0;
-    for (const item of order.items) {
-        total += item.price * item.quantity;
-    }
-    // apply discounts
-    if (order.discountCode) {
-        total *= 0.9;
-    }
-    return total;
-}
-
-// After
-function processOrder(order) {
-    validateOrder(order);
-    const total = calculateTotal(order.items);
-    return applyDiscounts(total, order.discountCode);
-}
-```
-
-#### 2. **Extract Variable**
-```javascript
-// Before
-if ((platform.toUpperCase().indexOf("MAC") > -1) &&
-    (browser.toUpperCase().indexOf("IE") > -1) &&
-    wasInitialized() && resize > 0) {
-    // do something
-}
-
-// After
-const isMacOs = platform.toUpperCase().indexOf("MAC") > -1;
-const isIE = browser.toUpperCase().indexOf("IE") > -1;
-const isInitialized = wasInitialized();
-const shouldResize = resize > 0;
-
-if (isMacOs && isIE && isInitialized && shouldResize) {
-    // do something
-}
-```
-
-## 📋 Review Templates
-
-### Pull Request Template
-```markdown
-## Summary
-Brief description of changes
-
-## Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Breaking change
-- [ ] Documentation update
-
-## Testing
-- [ ] Unit tests pass
-- [ ] Integration tests pass
-- [ ] Manual testing completed
-
-## Checklist
-- [ ] Code follows style guidelines
-- [ ] Self-review completed
-- [ ] Documentation updated
-- [ ] No new warnings introduced
-```
-
-### Review Comment Templates
-- **Suggestion**: "Consider using [specific approach] for better [performance/readability/maintainability]"
-- **Question**: "Could you explain why [specific choice] was made here?"
-- **Nitpick**: "Minor: [specific formatting/naming suggestion]"
-- **Praise**: "Great solution! This [specific aspect] is well-implemented"
-
-## 🎯 Quality Gates
-
-### Before Merge
-- [ ] All automated checks pass
-- [ ] At least one peer review approved
-- [ ] Security review (if applicable)
-- [ ] Performance review (if applicable)
-- [ ] Documentation review
-
-### Post-Merge
-- [ ] Deployment successful
-- [ ] Monitoring shows no issues
-- [ ] User acceptance (if applicable)
+> **版本:** v1.0 | **更新:** YYYY-MM-DD
 
 ---
 
-**Note**: Adapt these guidelines to your team's specific needs and technology stack.
+## 審查前檢查
+
+- [ ] 程式碼可編譯無錯誤
+- [ ] 所有測試通過
+- [ ] 符合專案風格規範
+- [ ] 文檔已更新
+- [ ] 已完成自我審查
+
+## 審查重點
+
+### 1. 程式碼品質
+- **可讀性**: 程式碼是否容易理解?
+- **可維護性**: 是否容易修改?
+- **一致性**: 是否遵循專案慣例?
+- **複雜度**: 複雜部分是否有文檔?
+
+### 2. 架構與設計
+- **SOLID 原則**: 是否遵循?
+- **設計模式**: 是否使用適當模式?
+- **關注點分離**: 職責是否明確劃分?
+- **API 設計**: 介面是否乾淨直覺?
+
+### 3. 效能與安全
+- **效能**: 是否有明顯瓶頸?
+- **安全**: 是否遵循安全最佳實踐?
+- **資源使用**: 記憶體/CPU 使用是否合理?
+- **錯誤處理**: 是否覆蓋邊界情況?
+
+## 重構時機
+
+- 偵測到 code smells
+- 效能問題浮現
+- 新增功能變得困難
+- 技術債累積過多
+
+## 重構策略
+
+| 策略 | 適用場景 |
+| :--- | :--- |
+| Extract Method | 函式過長，有可複用邏輯 |
+| Extract Variable | 條件表達式過複雜 |
+| Replace Conditional with Polymorphism | 多重 if/switch |
+| Introduce Parameter Object | 參數過多 |
+| Move Method | 方法在錯誤的類別中 |
+
+## PR 模板
+
+```markdown
+## 摘要
+[變更簡述]
+
+## 變更類型
+- [ ] Bug 修復
+- [ ] 新功能
+- [ ] 破壞性變更
+- [ ] 文檔更新
+
+## 測試
+- [ ] 單元測試通過
+- [ ] 整合測試通過
+- [ ] 手動測試完成
+
+## 檢查清單
+- [ ] 符合風格規範
+- [ ] 自我審查完成
+- [ ] 文檔已更新
+- [ ] 無新增警告
+```
+
+## 品質關卡
+
+### 合併前
+- [ ] 自動化檢查全通過
+- [ ] 至少一位同儕審核通過
+- [ ] 安全審查 (如適用)
+- [ ] 效能審查 (如適用)
+
+### 合併後
+- [ ] 部署成功
+- [ ] 監控無異常

@@ -1,7 +1,7 @@
 # VibeCoding 工作流程模板索引
 
-> **最後更新：** 2025-10-03  
-> **版本：** v2.0  
+> **最後更新：** 2026-04-06  
+> **版本：** v2.2  
 > **狀態：** 活躍 (Active)
 
 ---
@@ -14,12 +14,11 @@
 
 ## 📑 模板清單
 
-### 🎯 階段 0：總覽與工作流 (00-01)
+### 🎯 階段 0：總覽與工作流 (01)
 
 | 序號 | 檔名 | 用途 | 適用階段 |
 |:---:|:---|:---|:---|
-| **00** | [workflow_manual.md](./00_workflow_manual.md) | 產品開發流程使用說明書，包含完整流程與 MVP 模式的選擇指南 | 全階段 |
-| **01** | [development_workflow_cookbook.md](./01_development_workflow_cookbook.md) | 開發流程總覽手冊，說明從商業價值到高品質程式碼的完整鏈路 | 全階段 |
+| **01** | [workflow_manual.md](./01_workflow_manual.md) | 產品開發流程使用說明書，包含完整流程與 MVP 模式的選擇指南、角色分工 | 全階段 |
 
 ---
 
@@ -118,12 +117,12 @@ graph TD
 ### 依據角色查找
 
 #### 產品經理 (PM)
-- [00_workflow_manual.md](./00_workflow_manual.md) - 理解整體流程
+- [01_workflow_manual.md](./01_workflow_manual.md) - 理解整體流程
 - [02_project_brief_and_prd.md](./02_project_brief_and_prd.md) - 撰寫 PRD
 - [03_behavior_driven_development_guide.md](./03_behavior_driven_development_guide.md) - 定義 BDD 情境
 
 #### 技術負責人 (TL)
-- [01_development_workflow_cookbook.md](./01_development_workflow_cookbook.md) - 開發流程指南
+- [01_workflow_manual.md](./01_workflow_manual.md) - 開發流程指南
 - [04_architecture_decision_record_template.md](./04_architecture_decision_record_template.md) - 記錄技術決策
 - [05_architecture_and_design_document.md](./05_architecture_and_design_document.md) - 系統架構設計
 
@@ -151,6 +150,11 @@ graph TD
 
 ## 🔄 版本更新記錄
 
+### v2.2 (2026-04-06)
+- ✅ 合併 `00_workflow_manual.md` 與 `01_development_workflow_cookbook.md` 為 `01_workflow_manual.md`
+- ✅ 更新所有內部連結與角色導航
+- ✅ 模板總數調整為 17 份 (01-17)
+
 ### v2.1 (2025-10-03)
 - ✅ 新增 `17_frontend_information_architecture_template.md` - 前端信息架構規範模板（通用模板）
 - ✅ 在角色查找中新增「前端工程師」分類
@@ -169,7 +173,7 @@ graph TD
 
 ## 💡 使用建議
 
-1. **首次使用**：先閱讀 [00_workflow_manual.md](./00_workflow_manual.md) 了解整體流程
+1. **首次使用**：先閱讀 [01_workflow_manual.md](./01_workflow_manual.md) 了解整體流程
 2. **選擇模式**：根據專案特性選擇完整流程或 MVP 模式
 3. **階段式推進**：依序使用各階段模板，確保文檔完整性
 4. **持續更新**：隨專案進展更新對應文檔，保持同步
@@ -179,7 +183,7 @@ graph TD
 ## 📞 支援與回饋
 
 如有任何問題或建議，請：
-1. 參考 [00_workflow_manual.md](./00_workflow_manual.md) 中的使用原則
+1. 參考 [01_workflow_manual.md](./01_workflow_manual.md) 中的使用原則
 2. 查閱相關階段的具體模板
 3. 聯繫專案架構師或技術負責人
 
